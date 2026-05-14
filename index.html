@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Btin - Central de Atendimento NF-e</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&family=Shadows+Into+Light&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Particles background -->
+    <div id="particles-bg"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-file-invoice"></i>
+                </div>
+                <h1 class="logo-text">Btin</h1>
+            </div>
+            <p class="logo-subtitle">Central de Atendimento</p>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active" data-section="dashboard">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </li>
+            <li class="nav-item" data-section="consulta-nfe">
+                <i class="fas fa-search"></i>
+                <span>Consulta NF-e</span>
+            </li>
+            <li class="nav-item" data-section="validar-xml">
+                <i class="fas fa-file-code"></i>
+                <span>Validar XML</span>
+            </li>
+            <li class="nav-item" data-section="chamado-crm">
+                <i class="fas fa-headset"></i>
+                <span>Chamado CRM</span>
+            </li>
+            <li class="nav-item" data-section="gerenciar-imagens">
+                <i class="fas fa-images"></i>
+                <span>Imagens</span>
+            </li>
+            <li class="nav-item" data-section="criar-links">
+                <i class="fas fa-link"></i>
+                <span>Links HTML</span>
+            </li>
+            <li class="nav-item" data-section="historico">
+                <i class="fas fa-history"></i>
+                <span>Hist&oacute;rico</span>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="version-info">
+                <i class="fas fa-code-branch"></i>
+                <span>v1.0.0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Toggle -->
+    <button id="sidebar-toggle" class="sidebar-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content">
+
+        <!-- ==================== DASHBOARD ==================== -->
+        <section id="dashboard" class="content-section active">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-home"></i> Dashboard</h2>
+                <p class="section-desc">Vis&atilde;o geral das ferramentas dispon&iacute;veis</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dash-card" data-goto="consulta-nfe">
+                    <div class="dash-card-icon"><i class="fas fa-search"></i></div>
+                    <h3>Consulta NF-e</h3>
+                    <p>Consulte notas fiscais pela chave de acesso na SEFAZ</p>
+                </div>
+                <div class="dash-card" data-goto="validar-xml">
+                    <div class="dash-card-icon"><i class="fas fa-file-code"></i></div>
+                    <h3>Validar XML</h3>
+                    <p>Valide XMLs de notas fiscais e identifique erros</p>
+                </div>
+                <div class="dash-card" data-goto="chamado-crm">
+                    <div class="dash-card-icon"><i class="fas fa-headset"></i></div>
+                    <h3>Chamado CRM</h3>
+                    <p>Gere c&oacute;digo HTML formatado para chamados no CRM</p>
+                </div>
+                <div class="dash-card" data-goto="gerenciar-imagens">
+                    <div class="dash-card-icon"><i class="fas fa-images"></i></div>
+                    <h3>Gerenciador de Imagens</h3>
+                    <p>Cole prints, organize, zoom e exporte em PDF/HTML</p>
+                </div>
+                <div class="dash-card" data-goto="criar-links">
+                    <div class="dash-card-icon"><i class="fas fa-link"></i></div>
+                    <h3>Links Clic&aacute;veis</h3>
+                    <p>Crie links em HTML para colar no CRM</p>
+                </div>
+                <div class="dash-card" data-goto="historico">
+                    <div class="dash-card-icon"><i class="fas fa-history"></i></div>
+                    <h3>Hist&oacute;rico</h3>
+                    <p>Consulte e gerencie informa&ccedil;&otilde;es salvas</p>
+                </div>
+            </div>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-consultas">0</div>
+                    <div class="stat-label">Consultas Realizadas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-xmls">0</div>
+                    <div class="stat-label">XMLs Validados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-chamados">0</div>
+                    <div class="stat-label">Chamados Gerados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-salvos">0</div>
+                    <div class="stat-label">Registros Salvos</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONSULTA NF-e ==================== -->
+        <section id="consulta-nfe" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-search"></i> Consulta NF-e</h2>
+                <p class="section-desc">Consulte notas fiscais eletr&ocirc;nicas pela chave de acesso</p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-key"></i> Chave de Acesso</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="chave-acesso">Chave de Acesso (44 d&iacute;gitos)</label>
+                        <div class="input-with-action">
+                            <input type="text" id="chave-acesso" maxlength="44" placeholder="Ex: 35240112345678000195550010000012341123456789" class="input-handwrite">
+                            <button id="btn-consultar-nfe" class="btn btn-primary" onclick="consultarNFe()">
+                                <i class="fas fa-search"></i> Consultar
+                            </button>
+                        </div>
+                        <small class="input-help">Digite os 44 d&iacute;gitos da chave de acesso da NF-e</small>
+                    </div>
+                    <div id="chave-info" class="chave-decoded hidden">
+                        <h4><i class="fas fa-info-circle"></i> Informa&ccedil;&otilde;es Decodificadas da Chave</h4>
+                        <div class="decoded-grid">
+                            <div class="decoded-item"><span class="decoded-label">UF:</span><span id="dec-uf" class="decoded-value"></span></div>
+                            <div class="decoded-item"><span class="decoded-label">Data Emiss&atilde;o:</span><span id="dec-data" class="decoded-value"></span></div>
+                            <div class="decoded-item"><span class="decoded-label">CNPJ:</span><span id="dec-cnpj" class="decoded-value"></span></div>
+                            <div class="decoded-item"><span class="decoded-label">Modelo:</span><span id="dec-modelo" class="decoded-value"></span></div>
+                            <div class="decoded-item"><span class="decoded-label">S&eacute;rie:</span><span id="dec-serie" class="decoded-value"></span></div>
+                            <div class="decoded-item"><span class="decoded-label">N&uacute;mero NF:</span><span id="dec-numero" class="decoded-value"></span></div>
+                            <div class="decoded-item"><span class="decoded-label">Tipo Emiss&atilde;o:</span><span id="dec-tipo" class="decoded-value"></span></div>
+                            <div class="decoded-item"><span class="decoded-label">C&oacute;d. Num&eacute;rico:</span><span id="dec-cod" class="decoded-value"></span></div>
+                            <div class="decoded-item"><span class="decoded-label">D&iacute;gito Verificador:</span><span id="dec-dv" class="decoded-value"></span></div>
+                        </div>
+                    </div>
+                    <div id="nfe-result" class="result-area hidden"></div>
+                    <div class="action-bar">
+                        <button class="btn btn-secondary" onclick="abrirSefaz()">
+                            <i class="fas fa-external-link-alt"></i> Abrir Portal SEFAZ
+                        </button>
+                        <button class="btn btn-accent" onclick="copiarInfoNFe()">
+                            <i class="fas fa-copy"></i> Copiar Informa&ccedil;&otilde;es
+                        </button>
+                        <button class="btn btn-success" onclick="salvarConsulta()">
+                            <i class="fas fa-save"></i> Salvar Consulta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VALIDAR XML ==================== -->
+        <section id="validar-xml" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-file-code"></i> Validar XML</h2>
+                <p class="section-desc">Valide XMLs de notas fiscais e identifique rejei&ccedil;&otilde;es e falhas de schema</p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-upload"></i> Carregar XML</h3>
+                </div>
+                <div class="card-body">
+                    <div class="upload-area" id="xml-drop-zone">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <p>Arraste o arquivo XML aqui ou clique para selecionar</p>
+                        <input type="file" id="xml-file-input" accept=".xml" hidden>
+                        <button class="btn btn-primary" onclick="document.getElementById('xml-file-input').click()">
+                            <i class="fas fa-folder-open"></i> Selecionar Arquivo
+                        </button>
+                    </div>
+                    <div class="form-group" style="margin-top: 1.5rem;">
+                        <label for="xml-content">Ou cole o conte&uacute;do XML diretamente:</label>
+                        <textarea id="xml-content" rows="10" placeholder="Cole o conte&uacute;do XML aqui..." class="input-handwrite"></textarea>
+                    </div>
+                    <div class="action-bar">
+                        <button class="btn btn-primary" onclick="validarXML()">
+                            <i class="fas fa-check-circle"></i> Validar XML
+                        </button>
+                        <button class="btn btn-secondary" onclick="limparXML()">
+                            <i class="fas fa-eraser"></i> Limpar
+                        </button>
+                    </div>
+                    <div id="xml-result" class="result-area hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CHAMADO CRM ==================== -->
+        <section id="chamado-crm" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-headset"></i> Gerador de Chamado CRM</h2>
+                <p class="section-desc">Preencha os dados do chamado e gere o c&oacute;digo HTML formatado para o CRM</p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-building"></i> Dados do Chamado</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="crm-empresa"><i class="fas fa-building"></i> Empresa</label>
+                            <input type="text" id="crm-empresa" placeholder="Nome da empresa do cliente" class="input-handwrite">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="crm-cnpj-empresa"><i class="fas fa-id-card"></i> CNPJ</label>
+                            <input type="text" id="crm-cnpj-empresa" placeholder="CNPJ da empresa" class="input-handwrite">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="crm-tema"><i class="fas fa-tag"></i> Tema / Descri&ccedil;&atilde;o do Chamado</label>
+                        <input type="text" id="crm-tema" placeholder="Ex: Rejei&ccedil;&atilde;o na emiss&atilde;o de NF-e - C&oacute;digo 301" class="input-handwrite">
+                    </div>
+                    <div class="form-group">
+                        <label for="crm-procedimentos"><i class="fas fa-list-ol"></i> Procedimentos Realizados</label>
+                        <textarea id="crm-procedimentos" rows="6" placeholder="Descreva detalhadamente os procedimentos realizados..." class="input-handwrite"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-cogs"></i> Dados Adicionais</label>
+                        <div class="checkbox-group">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="crm-atualizado">
+                                <span class="checkmark"></span>
+                                Sistema atualizado
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="crm-nuvem">
+                                <span class="checkmark"></span>
+                                Sistema em nuvem
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="crm-local">
+                                <span class="checkmark"></span>
+                                Instalado em m&aacute;quina local
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="crm-versao"><i class="fas fa-code-branch"></i> Vers&atilde;o do Sistema</label>
+                            <input type="text" id="crm-versao" placeholder="Ex: 4.2.1" class="input-handwrite">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="crm-modulo"><i class="fas fa-puzzle-piece"></i> M&oacute;dulo</label>
+                            <input type="text" id="crm-modulo" placeholder="Ex: Faturamento, Fiscal" class="input-handwrite">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="crm-observacoes"><i class="fas fa-sticky-note"></i> Observa&ccedil;&otilde;es Adicionais</label>
+                        <textarea id="crm-observacoes" rows="3" placeholder="Observa&ccedil;&otilde;es extras..." class="input-handwrite"></textarea>
+                    </div>
+                    <div class="action-bar">
+                        <button class="btn btn-primary" onclick="gerarChamadoCRM()">
+                            <i class="fas fa-code"></i> Gerar C&oacute;digo HTML
+                        </button>
+                        <button class="btn btn-secondary" onclick="previewChamado()">
+                            <i class="fas fa-eye"></i> Pr&eacute;-visualizar
+                        </button>
+                        <button class="btn btn-accent" onclick="limparChamado()">
+                            <i class="fas fa-eraser"></i> Limpar Campos
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div id="crm-preview-area" class="card hidden" style="margin-top: 1.5rem;">
+                <div class="card-header">
+                    <h3><i class="fas fa-eye"></i> Pr&eacute;-visualiza&ccedil;&atilde;o do Chamado</h3>
+                </div>
+                <div class="card-body">
+                    <div id="crm-preview-content"></div>
+                </div>
+            </div>
+            <div id="crm-code-area" class="card hidden" style="margin-top: 1.5rem;">
+                <div class="card-header">
+                    <h3><i class="fas fa-code"></i> C&oacute;digo HTML Gerado</h3>
+                    <button class="btn btn-sm btn-accent" onclick="copiarCodigoCRM()">
+                        <i class="fas fa-copy"></i> Copiar C&oacute;digo
+                    </button>
+                </div>
+                <div class="card-body">
+                    <textarea id="crm-html-output" rows="12" readonly class="code-output"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GERENCIADOR DE IMAGENS ==================== -->
+        <section id="gerenciar-imagens" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-images"></i> Gerenciador de Imagens</h2>
+                <p class="section-desc">Cole prints com Ctrl+V, organize, aplique zoom e exporte</p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-paste"></i> Colar Imagens</h3>
+                </div>
+                <div class="card-body">
+                    <div id="paste-zone" class="paste-area" tabindex="0">
+                        <i class="fas fa-paste paste-icon"></i>
+                        <p>Clique aqui e pressione <kbd>Ctrl</kbd> + <kbd>V</kbd> para colar imagens</p>
+                        <p class="paste-hint">Ou arraste e solte imagens nesta &aacute;rea</p>
+                    </div>
+                    <div class="action-bar">
+                        <button class="btn btn-primary" onclick="exportarImagensHTML()">
+                            <i class="fas fa-file-code"></i> Extrair HTML
+                        </button>
+                        <button class="btn btn-accent" onclick="exportarImagensPDF()">
+                            <i class="fas fa-file-pdf"></i> Exportar PDF
+                        </button>
+                        <button class="btn btn-danger" onclick="limparTodasImagens()">
+                            <i class="fas fa-trash-alt"></i> Limpar Tudo
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div id="images-container" class="images-grid"></div>
+
+            <!-- Image Zoom Modal -->
+            <div id="image-zoom-modal" class="modal hidden">
+                <div class="modal-overlay" onclick="fecharZoom()"></div>
+                <div class="modal-content zoom-modal-content">
+                    <button class="modal-close" onclick="fecharZoom()"><i class="fas fa-times"></i></button>
+                    <div class="zoom-controls">
+                        <button class="btn btn-sm btn-secondary" onclick="zoomIn()"><i class="fas fa-search-plus"></i></button>
+                        <span id="zoom-level">100%</span>
+                        <button class="btn btn-sm btn-secondary" onclick="zoomOut()"><i class="fas fa-search-minus"></i></button>
+                        <button class="btn btn-sm btn-secondary" onclick="zoomReset()"><i class="fas fa-expand"></i></button>
+                    </div>
+                    <div class="zoom-image-container">
+                        <img id="zoom-image" src="" alt="Zoom">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CRIAR LINKS ==================== -->
+        <section id="criar-links" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-link"></i> Criador de Links Clic&aacute;veis</h2>
+                <p class="section-desc">Crie links em c&oacute;digo HTML para colar no CRM</p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-magic"></i> Criar Novo Link</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="link-texto"><i class="fas fa-font"></i> Texto do Link</label>
+                        <input type="text" id="link-texto" placeholder='Ex: Clique aqui para acesso remoto' class="input-handwrite">
+                    </div>
+                    <div class="form-group">
+                        <label for="link-url"><i class="fas fa-globe"></i> URL do Link</label>
+                        <input type="url" id="link-url" placeholder="Ex: https://isl.online/exemplo" class="input-handwrite">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="link-cor"><i class="fas fa-palette"></i> Cor do Link</label>
+                            <div class="color-picker-row">
+                                <input type="color" id="link-cor" value="#2563eb">
+                                <div class="color-presets">
+                                    <span class="color-preset" style="background:#2563eb" onclick="setLinkColor('#2563eb')"></span>
+                                    <span class="color-preset" style="background:#dc2626" onclick="setLinkColor('#dc2626')"></span>
+                                    <span class="color-preset" style="background:#059669" onclick="setLinkColor('#059669')"></span>
+                                    <span class="color-preset" style="background:#7c3aed" onclick="setLinkColor('#7c3aed')"></span>
+                                    <span class="color-preset" style="background:#ea580c" onclick="setLinkColor('#ea580c')"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="link-tamanho"><i class="fas fa-text-height"></i> Tamanho da Fonte</label>
+                            <select id="link-tamanho" class="input-handwrite">
+                                <option value="12px">Pequeno (12px)</option>
+                                <option value="14px" selected>Normal (14px)</option>
+                                <option value="16px">M&eacute;dio (16px)</option>
+                                <option value="18px">Grande (18px)</option>
+                                <option value="22px">Extra Grande (22px)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <label class="custom-checkbox">
+                        <input type="checkbox" id="link-negrito">
+                        <span class="checkmark"></span>
+                        Texto em negrito
+                    </label>
+                    <label class="custom-checkbox" style="margin-top: 0.5rem;">
+                        <input type="checkbox" id="link-nova-aba" checked>
+                        <span class="checkmark"></span>
+                        Abrir em nova aba
+                    </label>
+                    <div class="action-bar">
+                        <button class="btn btn-primary" onclick="gerarLink()">
+                            <i class="fas fa-magic"></i> Gerar Link HTML
+                        </button>
+                    </div>
+                    <div id="link-preview" class="link-preview-area hidden">
+                        <h4><i class="fas fa-eye"></i> Pr&eacute;-visualiza&ccedil;&atilde;o:</h4>
+                        <div id="link-preview-content"></div>
+                    </div>
+                    <div id="link-code-area" class="hidden" style="margin-top: 1rem;">
+                        <h4><i class="fas fa-code"></i> C&oacute;digo HTML:</h4>
+                        <div class="code-output-wrapper">
+                            <textarea id="link-html-output" rows="4" readonly class="code-output"></textarea>
+                            <button class="btn btn-sm btn-accent copy-btn-overlay" onclick="copiarCodigoLink()">
+                                <i class="fas fa-copy"></i> Copiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="links-salvos" class="card hidden" style="margin-top: 1.5rem;">
+                <div class="card-header">
+                    <h3><i class="fas fa-bookmark"></i> Links Salvos</h3>
+                </div>
+                <div class="card-body" id="links-list"></div>
+            </div>
+        </section>
+
+        <!-- ==================== HISTORICO ==================== -->
+        <section id="historico" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-history"></i> Hist&oacute;rico</h2>
+                <p class="section-desc">Consulte e gerencie todas as informa&ccedil;&otilde;es salvas</p>
+            </div>
+            <div class="history-tabs">
+                <button class="history-tab active" data-tab="hist-consultas" onclick="switchHistoryTab('hist-consultas')">
+                    <i class="fas fa-search"></i> Consultas
+                </button>
+                <button class="history-tab" data-tab="hist-chamados" onclick="switchHistoryTab('hist-chamados')">
+                    <i class="fas fa-headset"></i> Chamados
+                </button>
+                <button class="history-tab" data-tab="hist-links" onclick="switchHistoryTab('hist-links')">
+                    <i class="fas fa-link"></i> Links
+                </button>
+            </div>
+            <div id="hist-consultas" class="history-content active">
+                <div id="hist-consultas-list" class="history-list"></div>
+            </div>
+            <div id="hist-chamados" class="history-content">
+                <div id="hist-chamados-list" class="history-list"></div>
+            </div>
+            <div id="hist-links" class="history-content">
+                <div id="hist-links-list" class="history-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
